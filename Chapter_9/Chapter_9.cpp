@@ -4,6 +4,8 @@
 #include <list>
 #include <array>
 #include <string>
+#include <stack>
+#include <queue>
 
 using namespace std;
 
@@ -19,7 +21,17 @@ int main() {
     cout << "vector contents: ";
     for (int x : v)
         cout << x << " ";
-    cout << "\nsize: " << v.size() << "\n\n";
+    cout << "\nsize: " << v.size();
+    cout << "\ncapacity: " << v.capacity() << "\n";
+
+    // insert & erase
+    v.insert(v.begin() + 1, 99);
+    v.erase(v.begin());
+
+    cout << "after insert & erase: ";
+    for (int x : v)
+        cout << x << " ";
+    cout << "\n\n";
 
     // -------------------- deque --------------------
     cout << "[deque]\n";
@@ -55,18 +67,35 @@ int main() {
 
     // -------------------- string --------------------
     cout << "[string]\n";
-    string s = "Hello";
-    s += " world";
+    string s = "Hello world";
 
-    cout << "string: " << s << "\n";
-    cout << "length: " << s.size() << "\n\n";
+    s.insert(6, "my ");
+    cout << "after insert: " << s << "\n";
+
+    s.erase(6, 3);
+    cout << "after erase: " << s << "\n";
+
+    cout << "find 'world': " << s.find("world") << "\n";
+    cout << "substr(0,5): " << s.substr(0, 5) << "\n\n";
 
     // -------------------- common operations --------------------
     cout << "[Common operations]\n";
-
     cout << "vector empty? " << (v.empty() ? "yes" : "no") << "\n";
-    cout << "first element of vector: " << v[0] << "\n";
-    cout << "last element of vector: " << v.back() << "\n";
+    cout << "first element: " << v.front() << "\n";
+    cout << "last element: " << v.back() << "\n\n";
 
-    cout << "\n=== End of Cheat-Sheet ===\n";
+    // -------------------- container adaptors --------------------
+    cout << "[Container adaptors]\n";
+
+    stack<int> st;
+    st.push(1);
+    st.push(2);
+    cout << "stack top: " << st.top() << "\n";
+
+    queue<int> q;
+    q.push(10);
+    q.push(20);
+    cout << "queue front: " << q.front() << "\n\n";
+
+    cout << "=== End of Cheat-Sheet ===\n";
 }
